@@ -94,10 +94,10 @@ sudo apt-get install build-essential cmake libfftw3-dev libmbedtls-dev libboost-
 
 git clone https://github.com/srsRAN/srsRAN_4G.git
 cd srsRAN_4G
-#git checkout tags/release_19_12
+git checkout tags/release_19_12
 mkdir build && cd build
-cmake ../
-make -j4
+sudo cmake ../
+sudo make -j4
 sudo make install
 sudo ldconfig
 
@@ -110,9 +110,11 @@ from [THIS](https://docs.srsran.com/projects/4g/en/latest/app_notes/source/5g_sa
 A big point to make about srsUE is the limitations for 15KHz SCS (Sub-Carrier Spacing)
 * Limited to 15 kHz Sub-Carrier Spacing (SCS), which means only FDD bands can be used.
 * Limited to 5, 10, 15 or 20 MHz Bandwidth (BW)
-With this in mind 
+
+With this in mind we will need to be strategic for which bands we decide to use. I recommend using GQRX as a spectrum analyzer and try to find a piece of the spectrum that isn't being heavily used. 
 
 
 # References:
 [build guide for RaspberryPI](https://docs.srsran.com/projects/4g/en/latest/app_notes/source/pi4/source/index.html)
+
 [5G SA Guide for srsUE](https://docs.srsran.com/projects/4g/en/latest/app_notes/source/5g_sa_amari/source/index.html)
