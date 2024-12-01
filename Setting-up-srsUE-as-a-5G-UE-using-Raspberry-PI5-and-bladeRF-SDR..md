@@ -1,4 +1,4 @@
-# Setting up the PI
+# 1. Setting up the PI
 Check which version of ubuntu you have installed. For my PI I installed ubuntu 24.04
 ```bash
 pi@pi-desktop:~$ lsb_release -a
@@ -13,7 +13,7 @@ apt update
 apt upgrade 
 ```
 
-# instal BladeRF Software
+# 2. instal BladeRF Software
 install things from this repo
 [https://github.com/Nuand/bladeRF](https://github.com/Nuand/bladeRF)
 
@@ -70,7 +70,7 @@ pi@pi-desktop:~/bladeRF/host/build$ sudo bladeRF-cli -p
   USB Address:    2
 ```
 
-# install soapySDR
+# 3. install soapySDR
 Note if you try to skip this srsRAN will not build srsUE. You won't be able to run srsUE from the command line. Best to follow these steps in order FYI. 
 ```bash
 cd ~
@@ -85,7 +85,7 @@ sudo ldconfig
 ```
 
 
-# Install srsRAN_4G
+# 4. Install srsRAN_4G
 [srsRAN_4G Installation](https://docs.srsran.com/projects/4g/en/latest/general/source/1_installation.html)
 we're going to build from source
 ```bash
@@ -105,4 +105,14 @@ sudo ldconfig
 sudo ./srsran_install_configs.sh user
 ```
 
+# 5. Configure srsUE
+from [THIS](https://docs.srsran.com/projects/4g/en/latest/app_notes/source/5g_sa_amari/source/index.html) guide. 
+A big point to make about srsUE is the limitations for 15KHz SCS (Sub-Carrier Spacing)
+* Limited to 15 kHz Sub-Carrier Spacing (SCS), which means only FDD bands can be used.
+* Limited to 5, 10, 15 or 20 MHz Bandwidth (BW)
+With this in mind 
 
+
+# References:
+[build guide for RaspberryPI](https://docs.srsran.com/projects/4g/en/latest/app_notes/source/pi4/source/index.html)
+[5G SA Guide for srsUE](https://docs.srsran.com/projects/4g/en/latest/app_notes/source/5g_sa_amari/source/index.html)
