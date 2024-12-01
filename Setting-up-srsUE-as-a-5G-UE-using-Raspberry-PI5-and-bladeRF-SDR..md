@@ -108,24 +108,12 @@ cmake --build build -j$(nproc)
 
 cmake ../
 make
-make test
+#make test
 sudo make install
 sudo ldconfig
-srsran_install_configs.sh user
-
-
-git clone https://github.com/srsRAN/srsRAN_4G.git
-cd srsRAN_4G
-git checkout tags/release_19_12
-mkdir build && cd build
-sudo cmake ../
-sudo make -j4
-sudo make install
-sudo ldconfig
-
-## copy configs to /root
 sudo ./srsran_install_configs.sh user
 ```
+you _should_ be able to run `sudo srsue` just note that it will throw errors because we haven't configured the config file for bladeRF just yet. 
 
 # 5. Configure srsUE
 from [THIS](https://docs.srsran.com/projects/4g/en/latest/app_notes/source/5g_sa_amari/source/index.html) guide. 
