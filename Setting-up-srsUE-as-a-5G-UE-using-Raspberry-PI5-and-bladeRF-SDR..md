@@ -1,6 +1,7 @@
 # 1. Setting up the PI
 Check which version of ubuntu you have installed. For my PI I installed ubuntu 24.04. (Ubuntu 22.04 isn't supported for the PI5. 👎 )
 the differences are outlined in [THIS THREAD](https://github.com/srsran/srsRAN_4G/issues/1339). I'll add the install steps below. 
+If you are using a pi 4 it is recommended to install ubuntu 22.04 instead and follow the tutorial outlined on their website. 
 ```bash
 pi@pi-desktop:~$ lsb_release -a
 Distributor ID:	Ubuntu
@@ -88,7 +89,7 @@ sudo ldconfig
 
 # 4. Install srsRAN_4G
 [srsRAN_4G Installation](https://docs.srsran.com/projects/4g/en/latest/general/source/1_installation.html)
-we're going to build from source
+we're going to build from source and for the technically unsupported ubuntu 24.04 version. srsRAN_4G is meant for ubuntu 22.04. We are using ubuntu 24 due to ubuntu 22 is unsupported for the PI5. If you are using a pi4 that has ubuntu 22 support that is recommended. 
 ```bash
 cd ~
 sudo apt-get install build-essential cmake libfftw3-dev libmbedtls-dev libboost-program-options-dev libconfig++-dev libsctp-dev
