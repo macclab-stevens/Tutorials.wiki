@@ -69,3 +69,23 @@ pi@pi-desktop:~/bladeRF/host/build$ sudo bladeRF-cli -p
   USB Bus:        5
   USB Address:    2
 ```
+
+# Install srsRAN_4G
+[srsRAN_4G Installation](https://docs.srsran.com/projects/4g/en/latest/general/source/1_installation.html)
+we're going to build from source
+```bash
+cd ~
+sudo apt-get install build-essential cmake libfftw3-dev libmbedtls-dev libboost-program-options-dev libconfig++-dev libsctp-dev
+
+git clone https://github.com/srsRAN/srsRAN_4G.git
+cd srsRAN_4G
+#git checkout tags/release_19_12
+mkdir build && cd build
+cmake ../
+make -j4
+sudo make install
+sudo ldconfig
+
+## copy configs to /root
+sudo ./srsran_4g_install_configs.sh user
+```
