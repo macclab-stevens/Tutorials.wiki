@@ -35,10 +35,18 @@ ls -lha;
 ```
 
 `cd ./bladeRF/host/`
+
+had to run away from the defaults a bit here:
 ```
+#install These first
+sudo apt install libusb-1.0-0-dev;
+sudo apt-get install libncurses5-dev;
+
+#then build
 mkdir -p build
 cd build
-cmake [options] ../
+#run a different make line because libusb errors on make
+cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local -DINSTALL_UDEV_RULES=ON -DENABLE_BACKEND_LIBUSB=TRUE ../
 make
 sudo make install
 sudo ldconfig
@@ -50,3 +58,14 @@ as a note this section takes a while, its not broken or hung just be patient!! I
 Submodule 'thirdparty/analogdevicesinc/no-OS' (https://github.com/analogdevicesinc/no-OS/) registered for path 'thirdparty/analogdevicesinc/no-OS'
 Cloning into '/home/pi/bladeRF/thirdparty/analogdevicesinc/no-OS'...
 ``` 
+
+if things went well you should be able to identify your device now!
+```bash
+pi@pi-desktop:~/bladeRF/host/build$ sudo bladeRF-cli -p
+
+  Description:    Nuand bladeRF 2.0
+  Backend:        libusb
+  Serial:         cd4246b37ba340e49c510bbea6e80f1b
+  USB Bus:        5
+  USB Address:    2
+```
