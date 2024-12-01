@@ -1,6 +1,6 @@
 # 1. Setting up the PI
 Check which version of ubuntu you have installed. For my PI I installed ubuntu 24.04. (Ubuntu 22.04 isn't supported for the PI5. 👎 )
-There are srsRAN_4G project issue compiling for ubuntu 24 however 24 isn't compatible for PI5... so the differences are outlined in [THIS THREAD](https://github.com/srsran/srsRAN_4G/issues/1339). I'll add the install steps below. 
+the differences are outlined in [THIS THREAD](https://github.com/srsran/srsRAN_4G/issues/1339). I'll add the install steps below. 
 ```bash
 pi@pi-desktop:~$ lsb_release -a
 Distributor ID:	Ubuntu
