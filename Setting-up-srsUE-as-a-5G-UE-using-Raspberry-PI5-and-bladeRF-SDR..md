@@ -70,6 +70,21 @@ pi@pi-desktop:~/bladeRF/host/build$ sudo bladeRF-cli -p
   USB Address:    2
 ```
 
+# install soapySDR
+Note if you try to skip this srsRAN will not build srsUE. You won't be able to run srsUE from the command line. Best to follow these steps in order FYI. 
+```bash
+cd ~
+git clone https://github.com/pothosware/SoapySDR.git
+cd SoapySDR
+git checkout tags/soapy-sdr-0.7.2
+mkdir build && cd build
+cmake ..
+make -j4
+sudo make install
+sudo ldconfig
+```
+
+
 # Install srsRAN_4G
 [srsRAN_4G Installation](https://docs.srsran.com/projects/4g/en/latest/general/source/1_installation.html)
 we're going to build from source
@@ -87,5 +102,7 @@ sudo make install
 sudo ldconfig
 
 ## copy configs to /root
-sudo ./srsran_4g_install_configs.sh user
+sudo ./srsran_install_configs.sh user
 ```
+
+
