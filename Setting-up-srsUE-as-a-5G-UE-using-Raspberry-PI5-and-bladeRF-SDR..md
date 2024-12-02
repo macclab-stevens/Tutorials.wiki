@@ -71,6 +71,7 @@ pi@pi-desktop:~/bladeRF/host/build$ sudo bladeRF-cli -p
   USB Bus:        5
   USB Address:    2
 ```
+Note* The bladeRF doesn't like it when the PI reboots. I've noticed that I need to reset the usb connection manually if the PI is rebooted. If there is no device detected run the command above to make sure it can be seen by the PI. 
 
 # 3. install soapySDR
 Note if you try to skip this srsRAN will not build srsUE. You won't be able to run srsUE from the command line. Best to follow these steps in order FYI. 
