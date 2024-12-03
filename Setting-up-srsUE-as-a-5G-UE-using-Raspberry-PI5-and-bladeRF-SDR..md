@@ -129,3 +129,5 @@ With this in mind we will need to be strategic for which bands we decide to use.
 [build guide for RaspberryPI](https://docs.srsran.com/projects/4g/en/latest/app_notes/source/pi4/source/index.html)
 
 [5G SA Guide for srsUE](https://docs.srsran.com/projects/4g/en/latest/app_notes/source/5g_sa_amari/source/index.html)
+
+[PI models supported for Ubuntu Releases](https://ubuntu.com/certified/iot?q=pi&limit=20&category=Ubuntu+Core&release=22.04+LTS)
