@@ -174,3 +174,6 @@ Connecting to host 10.45.0.2, port 5201
 
 iperf Done.
 ```
+
+To customize and run specific data rate test refer to the main website:
+https://iperf.fr/iperf-doc.php
