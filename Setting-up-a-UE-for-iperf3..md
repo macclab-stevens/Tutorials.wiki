@@ -177,3 +177,28 @@ iperf Done.
 
 To customize and run specific data rate test refer to the main website:
 https://iperf.fr/iperf-doc.php
+
+
+#Example:
+So my setup is 20MHz off a b200. The b200 has some pretty bad bunny ear antennas. However about 10-15m away from the device I get the following:
+<img width="808" alt="image" src="https://github.com/user-attachments/assets/68ead24e-b996-4d01-abde-ea1d3b18aeb3" />
+```bash
+eric@M70q:~$ iperf3 -p 5201 -c 10.45.0.2 -b 50M
+Connecting to host 10.45.0.2, port 5201
+[  5] local 10.45.0.1 port 50810 connected to 10.45.0.2 port 5201
+[ ID] Interval           Transfer     Bitrate         Retr  Cwnd
+[  5]   0.00-1.00   sec  1.31 MBytes  11.0 Mbits/sec    0   89.5 KBytes       
+[  5]   1.00-2.00   sec  2.12 MBytes  17.8 Mbits/sec    0    188 KBytes       
+[  5]   2.00-3.00   sec  2.50 MBytes  21.0 Mbits/sec    0    307 KBytes       
+[  5]   3.00-4.00   sec  2.25 MBytes  18.9 Mbits/sec    0    411 KBytes       
+[  5]   4.00-5.00   sec  2.50 MBytes  21.0 Mbits/sec    0    528 KBytes       
+[  5]   5.00-6.00   sec  2.62 MBytes  22.0 Mbits/sec    0    654 KBytes       
+[  5]   6.00-7.00   sec  3.38 MBytes  28.3 Mbits/sec    0    811 KBytes       
+[  5]   7.00-8.00   sec  3.62 MBytes  30.4 Mbits/sec    0    975 KBytes       
+[  5]   8.00-9.00   sec  3.38 MBytes  28.3 Mbits/sec    0   1.11 MBytes       
+[  5]   9.00-10.00  sec  3.00 MBytes  25.2 Mbits/sec    0   1.26 MBytes       
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Retr
+[  5]   0.00-10.00  sec  26.7 MBytes  22.4 Mbits/sec    0             sender
+[  5]   0.00-10.39  sec  25.8 MBytes  20.8 Mbits/sec                  receiver
+```
