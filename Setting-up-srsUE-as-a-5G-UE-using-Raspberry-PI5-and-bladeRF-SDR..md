@@ -1,5 +1,9 @@
 ** As of 2024-12-03 I have not gotten the bladeRF to work on a PI5. Running into FW issues and devices not being recognized. The required deviations from the vanilla install are pointing me to try a PI that is Ubuntu 22.04 compatible. I have a pi3 at home, I will try that shortly. I also have a Lenovo t450 laptop that has worked fairly consistently.
 
+Trying to get things to work on ubuntu 24 is like jamming a round peg into a square hole, it might work, but you will be scouring forums and running into fringe issues that aren't 100% hashed out like the Ubuntu 22 version that is more openly supported. For the sake of progress I am re-writing this as of (01-2025) for ubuntu 22. 
+
+# Setup:
+![Test Setup](http://www.plantuml.com/plantuml/png/1S793K8n30N0Lg00uZi5K03B-Sj97YIIiyWBjC_CkSyYKH4gf-Q-xKga_4kVxYro6BIiwPYUoXeqk1JXV3775zFe6RwqinWftaODN8q6zqbPkE9-Eruu7l3OQSUGFm00)
 
 
 # 1. Setting up the PI (PI5 !=  PI4)
@@ -51,7 +55,7 @@ sudo apt-get install libncurses5-dev;
 #then build
 mkdir -p build
 cd build
-#run a different make line because libusb errors on make
+#run a different make line because libusb errors on make in ubuntu 24. I think for Ubuntu 22 that regular cmake is fine if you fix the lib curses and libusb dependencies install. 
 cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local -DINSTALL_UDEV_RULES=ON -DENABLE_BACKEND_LIBUSB=TRUE ../
 make
 sudo make install
