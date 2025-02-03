@@ -124,7 +124,50 @@ sudo ./srsran_install_configs.sh user
 ```
 you _should_ be able to run `sudo srsue` just note that it will throw errors because we haven't configured the config file for bladeRF just yet. 
 
-# 5. Configure srsUE
+```bash
+eric@T450:~/srsRAN_4G/build$ srsue
+Active RF plugins: libsrsran_rf_blade.so libsrsran_rf_zmq.so
+Inactive RF plugins: 
+Couldn't open , trying /home/eric/.config/srsran/ue.conf
+Reading configuration file /home/eric/.config/srsran/ue.conf...
+WARNING: cpu0 scaling governor is not set to performance mode. Realtime processing could be compromised. Consider setting it to performance mode before running the application.
+
+Built in Release mode using commit ec29b0c1f on branch master.
+
+Opening 1 channels in RF device=default with args=default
+Supported RF device list: bladeRF zmq file
+Trying to open RF device 'bladeRF'
+Opening bladeRF...
+Set RX sampling rate 1.92 Mhz, filter BW: 1.92 Mhz
+RF device 'bladeRF' successfully opened
+Warning: Failed to create thread with real-time priority. Creating it with normal priority: Operation not permitted
+Waiting PHY to initialize ... Warning: Failed to create thread with real-time priority. Creating it with normal priority: Operation not permitted
+Warning: Failed to create thread with real-time priority. Creating it with normal priority: Operation not permitted
+Warning: Failed to create thread with real-time priority. Creating it with normal priority: Operation not permitted
+Warning: Failed to create thread with real-time priority. Creating it with normal priority: Operation not permitted
+done!
+Attaching UE...
+Set RX sampling rate 1.92 Mhz, filter BW: 1.92 Mhz
+set RX frequency to 2680000000
+set TX frequency to 2560000000
+.......RF status: O=4, U=0, L=0
+.......
+..............................
+........................
+```
+
+# 5. Finding a spot to Tx:
+
+based off this discussion: https://github.com/srsran/srsRAN_Project/discussions/785
+there are only a few bands that are supported by srsRAN. It is initially confusing if you refer to other websites like this one: https://www.sqimway.com/nr_band.php Which would lead you to believe the n78 would support 15KHz scs. However there is a difference between the SSB and the SCS. In some cases the SSB and the SCS can be different. IN n78 the SSB is always 30KHz, and even though the common SCS is 15, this is slightly different. In fact tryin got operate 15KHz SCS in n78 is only QASI 15Khz, because the SSB always needs to be 30KHz. Therefore for simplicity the folowing table from 38.101 is supported by srsRAN, and we should pick 15KHz bands from this table instead. 
+
+<img width="761" alt="image" src="https://github.com/user-attachments/assets/b2a85d58-a9e3-4c64-9561-bfb6f52bf1d8" />
+
+reference https://www.etsi.org/deliver/etsi_ts/138100_138199/13810101/17.05.00_60/ts_13810101v170500p.pdf
+
+
+
+# 6. Configure srsUE based on gNB settings:
 from [THIS](https://docs.srsran.com/projects/4g/en/latest/app_notes/source/5g_sa_amari/source/index.html) guide. 
 A big point to make about srsUE is the limitations for 15KHz SCS (Sub-Carrier Spacing)
 * Limited to 15 kHz Sub-Carrier Spacing (SCS), which means only FDD bands can be used.
@@ -132,6 +175,84 @@ A big point to make about srsUE is the limitations for 15KHz SCS (Sub-Carrier Sp
 
 With this in mind we will need to be strategic for which bands we decide to use. I recommend using GQRX as a spectrum analyzer and try to find a piece of the spectrum that isn't being heavily used. 
 
+gNB Settings:
+```yaml
+eric@M70q:~/srsRAN_Project/configs$ cat ./15KHz_00101_b200_n78_20mhz.yml 
+# This example configuration outlines how to configure the srsRAN Project gNB to create a single TDD cell
+# transmitting in band 78, with 20 MHz bandwidth and 30 kHz sub-carrier-spacing. A USRP B200 is configured
+# as the RF frontend using split 8. Note in this example an external clock source is not used, so the sync
+# is not defined and the default is used
+
+# Autodetected card type: sysmoISIM-SJA5
+# Generated card parameters :
+#  > Name     : Magic
+#  > SMSP     : e1ffffffffffffffffffffffff0581005155f5ffffffffffff000000
+#  > ICCID    : 8949440000001380805
+#  > MCC/MNC  : 001/01
+#  > IMSI     : 001010000138080
+#  > Ki       : 4d56753bfd400a9560e7ccd4debca476
+#  > OPC      : 072bf504aaba377cbce5ecbde06f6b0a
+#  > ACC      : None
+#  > ADM1(hex): 3638313436363634
+#  > OPMODE   : None
+# Programming ...
+
+cu_cp:
+  amf:
+    addr: 127.0.0.5
+    port: 38412
+    bind_addr: 127.0.0.5
+    supported_tracking_areas:
+      - tac: 1
+        plmn_list:
+          - plmn: "00101"
+            tai_slice_support_list:
+              - sst: 1
+
+ru_sdr:
+  device_driver: uhd
+  device_args: type=b200,num_recv_frames=64,num_send_frames=64
+  srate: 23.04
+  otw_format: sc12
+  tx_gain: 80
+  rx_gain: 50
+  clock: external
+  sync: external
+  # time_alignment_calibration: 0
+
+cell_cfg:
+  # dl_arfcn: 632628 #3489.42MHz
+  # dl_arfcn: 623484 #3352.26MHz
+  # dl_arfcn: 156000 #780.5MHz
+  dl_arfcn: 627340    
+  band: 78
+  channel_bandwidth_MHz: 20
+  common_scs: 15
+  plmn: "00101"
+  tac: 1
+  pci: 1
+
+  pucch:
+    p0_nominal: -84  
+
+  ssb:
+    # ssb_period: 10                          # Optional UINT (10). Sets the period of SSB scheduling in milliseconds. Supported: [5, 10, 20].
+    ssb_block_power_dbm: -25 
+
+log:
+  filename: /tmp/gnb.log
+  all_level: info
+  # mac_level: debug
+
+pcap:
+  mac_enable: false
+  mac_filename: /tmp/gnb_mac.pcap
+  ngap_enable: false
+  ngap_filename: /tmp/gnb_ngap.pcap
+
+metrics:
+  autostart_stdout_metrics: true       # Optional BOOLEAN (false). Sets whether or note to autostart stdout metrics reporting. Supported [false, true].
+```
 
 # References:
 [build guide for RaspberryPI](https://docs.srsran.com/projects/4g/en/latest/app_notes/source/pi4/source/index.html)
