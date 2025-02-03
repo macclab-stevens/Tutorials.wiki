@@ -1,8 +1,8 @@
-** As of 2024-12-03 I have not gotten the bladeRF to work on a PI5. Running into FW issues and devices not being recognized. The required deviations from the vanilla install are pointing me to try a PI that is Ubuntu 22.04 compatible. I have a pi3 at home, I will try that shortly. 
+** As of 2024-12-03 I have not gotten the bladeRF to work on a PI5. Running into FW issues and devices not being recognized. The required deviations from the vanilla install are pointing me to try a PI that is Ubuntu 22.04 compatible. I have a pi3 at home, I will try that shortly. I also have a Lenovo t450 laptop that has worked fairly consistently.
 
 
 
-# 1. Setting up the PI
+# 1. Setting up the PI (PI5 !=  PI4)
 Check which version of ubuntu you have installed. For my PI I installed ubuntu 24.04. (Ubuntu 22.04 isn't supported for the PI5. 👎 )
 the differences are outlined in [THIS THREAD](https://github.com/srsran/srsRAN_4G/issues/1339). I'll add the install steps below. 
 If you are using a pi 4 it is recommended to install ubuntu 22.04 instead and follow the tutorial outlined on their website. 
