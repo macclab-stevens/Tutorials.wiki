@@ -32,5 +32,37 @@ PLMNwAcT:
 #if this doesn't work try flipping around the SIM card and try again 
 ```
 
+So from the details above we can see that these SIM cards are initially provision for PLMN 999-70. our gNB is using 001-01 so we will re-provision it accordingly:
+
+we need to line up the ADMIN PIN, KI and OPC to match what is already on the card
+```bash 
+#we will edit this line from the srsRAN site:
+./pySim-prog.py -p0 -s 8988211000000689615 --mcc=001 --mnc=01 -a 77190612 --imsi=001010123456789  -k 41B7157E3337F0ADD8DA89210D89E17F --opc=1CD638FC96E02EBD35AA0D41EB6F812F
+
+#to this: note we only really need to change the plan of the IMSI such that it matches our local network: 001-01 I think even the -s is optional here:
+./pySim-prog.py -p0 -s 8949440000001380813 --mcc=001 --mnc=01 -a 36669058 --imsi=001010123456789
+
+eric@M70q:~/pysim$ ./pySim-read.py -p0
+Using reader PCSC[HID Global OMNIKEY 3x21 Smart Card Reader [OMNIKEY 3x21 Smart Card Reader] 00 00]
+Reading ...
+Autodetected card type: sysmoISIM-SJA5
+ICCID: 8949440000001380813
+IMSI: 001010123456789
+GID1: ffffffffffffffffffff
+GID2: ffffffffffffffffffff
+SMSP: ffffffffffffffffffffffffffffffffffffffffffffffffe1ffffffffffffffffffffffff0581005155f5ffffffffffff000000
+SPN: Magic
+Show in HPLMN: True
+Hide in OPLMN: True
+```
+
+Add it to the OPen5GS
+
+<img width="845" alt="image" src="https://github.com/user-attachments/assets/dcc3a580-127c-4a66-9cfc-a05f03b27b42" />
+
+Also don't forget to add an ip address at the end! It makes your life easier in the figure: For this one I did 10.45.0.5. (Remember the OG Stun subnet is 10.45.0.1/24 )
+
+A key important thing is to BE PATIENT!!! Sometimes it takes 10 mins for the UE to search and attach. (But really.. an actual 10 mins. ) 
+
 
 
