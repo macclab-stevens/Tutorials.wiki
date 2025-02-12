@@ -66,7 +66,7 @@ Device Address:
 
 
 # 3. Install srsRAN_Project
-[follow this for "Vannila" install](https://docs.srsran.com/projects/project/en/latest/user_manuals/source/installation.html)
+[follow this for "Vanilla" install](https://docs.srsran.com/projects/project/en/latest/user_manuals/source/installation.html)
 
 when done check that it works:
 ```bash
