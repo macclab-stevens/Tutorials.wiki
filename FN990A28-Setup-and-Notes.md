@@ -1,6 +1,6 @@
 the Telit FN990A28 is a M.2 based 5G modem that can interface with a raspberry pi. 
 
-#References:
+# References:
 
 M.2 Pi HAT: https://www.waveshare.com/wiki/PCIe_TO_4G/5G_M.2_USB3.2_HAT+#FAQ
 
@@ -18,7 +18,11 @@ open cells
 work well with ModemManager. AT commands are not needed for establishing PDU sessions
 ```
 
-#Setup 
+modem manager: https://ubuntu.com/core/docs/modemmanager/gathering-modem-information
+
+***
+
+# Setup 
 
 Power via USB-C to Computer. (You can bypass the HAT -> PI All together if you want. 
 Wait about 1 min for the Modem to boot
@@ -33,7 +37,8 @@ Bus 001 Device 006: ID 8087:0aaa Intel Corp. Bluetooth 9460/9560 Jefferson Peak 
 Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
 ```
 
-# Setting Up Serial
+
+## Setting Up Serial
 
 Not sure why but running as sudo is required for either method.
 
@@ -55,7 +60,7 @@ at
 OK
 ```
 
-#AT Commands
+## AT Commands
 
 I don't think CAPITOL commands matter. e.g. `AT` is interpreted the same as `at`
 
@@ -65,7 +70,7 @@ I don't think CAPITOL commands matter. e.g. `AT` is interpreted the same as `at`
 * Query Sim: `at#qss?` returns `#QSS: 0,0,1` 
 
 
-#Modem Manager
+## Modem Manager
 
 `sudo apt install modemmanager`
 
@@ -131,4 +136,14 @@ eric@M70q:~$ mmcli -m 10
            |         signal quality: 0% (recent)
   ----------------------------------
 ```
+
+## Band Configuration
+
+```bash
+at#bnd?
+#BND: 0,22,A7E2BB0F38DF,42,1A0290800D7,7042,81A0290800D7,7442
+#<GSM_band>,<UMTS_band>,    <LTE_band>,<LTE_band_ext>,<NSA_NR5G_band_1_64>,<NSA_NR5G_band_65_128>,<SA_NR5G_band_1_64>,<SA_NR5G_band_65_128>      
+#         0,         22,  A7E2BB0F38DF,            42,         1A0290800D7,                  7042,       81A0290800D7,          7442
+```
+where the return is of:
 
