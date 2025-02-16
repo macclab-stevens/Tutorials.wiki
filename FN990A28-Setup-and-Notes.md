@@ -159,6 +159,17 @@ So base on this 7000 = 1000 (n77) + 2000(n78) + 4000(n79) , so our band should b
 also apparently FW versions matter:
 
 <img width="596" alt="image" src="https://github.com/user-attachments/assets/2b233070-aaa1-4149-8301-8e9466416526" />
+```bash
+at#getfw
+
+HOST FIRMWARE  : A0R.000021
+SLOT   STATUS     CARRIER  VERSION         TMCFG
+1      Activated  Generic  M0R.000002      2071        
+
+OK
+```
+like the looks of "Generic" for carrier. 
+
 
 there are a lot of rules:
 
@@ -308,3 +319,41 @@ eric@M70q:~$ sudo mmcli -m 15 -b 2
 ```
 
 But still can't ping.... hmmm.....
+
+
+# Enable ADB AT#ENADB - Enable/disable ADB Interfaces
+`AT#ENADB=1`
+
+you should be able to see the modem in devices:
+```bash
+eric@M70q:~$ adb devices
+List of devices attached
+17ebc604	no permissions (user in plugdev group; are your udev rules wrong?); see [http://developer.android.com/tools/device.html]
+```
+looks like there is something here to fix... 
+
+found this: 
+https://atoma.spb.ru/sites/default/files/documents/telit_appzone_linux_user_guide.pdf
+
+<img width="741" alt="image" src="https://github.com/user-attachments/assets/64059a8c-e101-4e4f-80d0-e88264a73e1e" />
+
+```bash
+eric@M70q:~$ adb kill-server
+eric@M70q:~$ adb root
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+adbd is already running as root
+eric@M70q:~$ adb devices
+List of devices attached
+17ebc604	device
+
+eric@M70q:~$ adb shell
+
+sdxlemur login: 
+```
+
+this seemed to do the trick
+
+appears you can't log in.. but this is a meant for the Telit IoT Zone. where using their app you can make android applications that run and show the outputs to the user. So for now you can't actually get into the ads part of the phone and run apps, but you might be able to run them from here. 
+
+
