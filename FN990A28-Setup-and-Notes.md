@@ -20,6 +20,9 @@ work well with ModemManager. AT commands are not needed for establishing PDU ses
 
 modem manager: https://ubuntu.com/core/docs/modemmanager/gathering-modem-information
 
+Another Modem manager How TO: https://techship.com/support/faq/how-to-guide-control-and-set-up-a-data-connection-in-linux-using-modemmanager-as-connection-manager/
+
+
 ***
 
 # Setup 
@@ -250,6 +253,20 @@ eric@M70q:~$ mmcli -m 13
 
 we are "REGISTERED!"
 
+## Establishing a connection manually
+
+open5GS Settings:
+
+<img width="754" alt="image" src="https://github.com/user-attachments/assets/dafedfa9-7b6b-40f7-b377-5c6178da81de" />
+
+```bash
+eric@M70q:~$ mmcli -L
+    /org/freedesktop/ModemManager1/Modem/15 [Telit] FN990A28
+eric@M70q:~$ sudo mmcli -m 15 --simple-connect='apn=internet,ip-type=ipv4v6'
+successfully connected the modem
+```
+
+<img width="824" alt="image" src="https://github.com/user-attachments/assets/a8a18586-5e50-404d-95ad-73baa489a25d" />
 
 
 
