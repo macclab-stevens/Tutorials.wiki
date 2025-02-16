@@ -68,7 +68,7 @@ I don't think CAPITOL commands matter. e.g. `AT` is interpreted the same as `at`
 * Repeat Last command: `a/`
 * Read IMSI: `at+cimi` , if no sim is detect returns error: `+CME ERROR: 10`
 * Query Sim: `at#qss?` returns `#QSS: 0,0,1` 
-
+* Cell Survey: `at#csurv` Takes a second or two to search everything
 
 ## Modem Manager
 
@@ -137,7 +137,9 @@ eric@M70q:~$ mmcli -m 10
   ----------------------------------
 ```
 
-## Band Configuration
+## Band Configuration 4.2.16 AT#BND - Select Band
+
+So my UE is still not attaching to my B78 Cell. Perhaps the band configuration is not set:
 
 ```bash
 at#bnd?
@@ -145,5 +147,109 @@ at#bnd?
 #<GSM_band>,<UMTS_band>,    <LTE_band>,<LTE_band_ext>,<NSA_NR5G_band_1_64>,<NSA_NR5G_band_65_128>,<SA_NR5G_band_1_64>,<SA_NR5G_band_65_128>      
 #         0,         22,  A7E2BB0F38DF,            42,         1A0290800D7,                  7042,       81A0290800D7,          7442
 ```
-where the return is of:
+
+The band confirmation and allocation is certainly confusing as the `SA_NR5G_band_1_64` is `7442` which is based on this:
+<img width="563" alt="image" src="https://github.com/user-attachments/assets/6749c641-1762-47b9-aadb-befd0bac519f" />
+ 
+So base on this 7000 = 1000 (n77) + 2000(n78) + 4000(n79) , so our band should be selected and "find able". Perhaps the cell selection just takes a long time here. 
+
+also apparently FW versions matter:
+
+<img width="596" alt="image" src="https://github.com/user-attachments/assets/2b233070-aaa1-4149-8301-8e9466416526" />
+
+there are a lot of rules:
+
+<img width="599" alt="image" src="https://github.com/user-attachments/assets/1998f912-59f3-4332-bc4a-9ccb46582c8d" />
+
+## Lets control the 5G bands first: AT#5GCTL - Control the 5G bands
+
+```bash
+at#5gctl?
+#5GCTL: 2
+```
+
+<img width="542" alt="image" src="https://github.com/user-attachments/assets/58c6009a-def3-4c34-adff-ad5daee7467c" />
+
+So I suppose we are doing the right thing. We want SA 5G FR1. So this is correct to be in mode 2. 
+
+Lets try to set the band to be just n78 and reboot the modem:
+
+```bash
+at#bnd=0,0,1,0,0,0,0,2000
+OK
+at#reboot
+OK
+# wait a bit for the modem to reboot. 
+at#bnd?
+#BND: 0,0,1,0,0,0,0,2000
+```
+
+OH?
+We got SOME ACTIVITY!!!
+
+<img width="807" alt="image" src="https://github.com/user-attachments/assets/8359ac1a-36b8-4a82-ad5d-83a56d32b307" />
+
+and the AMF log:
+```bash
+02/16 12:18:41.752: [amf] INFO: InitialUEMessage (../src/amf/ngap-handler.c:435)
+02/16 12:18:41.752: [amf] INFO: [Added] Number of gNB-UEs is now 1 (../src/amf/context.c:2698)
+02/16 12:18:41.752: [amf] INFO:     RAN_UE_NGAP_ID[0] AMF_UE_NGAP_ID[4] TAC[1] CellID[0x66c000] (../src/amf/ngap-handler.c:596)
+02/16 12:18:41.752: [amf] INFO: [suci-0-001-01-0-0-0-0123456789] known UE by SUCI (../src/amf/context.c:1863)
+02/16 12:18:41.752: [gmm] INFO: Registration request (../src/amf/gmm-sm.c:1224)
+02/16 12:18:41.752: [gmm] INFO: [suci-0-001-01-0-0-0-0123456789]    SUCI (../src/amf/gmm-handler.c:174)
+02/16 12:18:41.755: [sbi] WARNING: [AUSF] (SCP-discover) NF has already been added [49353378-e761-41ef-9b70-0b901bc3b1d3] (../lib/sbi/path.c:217)
+02/16 12:18:41.755: [sbi] WARNING: [49353378-e761-41ef-9b70-0b901bc3b1d3] NF Instance updated [type:AUSF validity:0s] (../lib/sbi/path.c:227)
+02/16 12:18:41.755: [sbi] INFO: [49353378-e761-41ef-9b70-0b901bc3b1d3] NF Instance setup [type:AUSF validity:0s] (../lib/sbi/path.c:227)
+02/16 12:18:41.755: [amf] WARNING: NF EndPoint(addr) updated [127.0.0.11:7777] (../src/amf/nausf-handler.c:130)
+02/16 12:18:41.755: [amf] INFO: NF EndPoint(addr) setup [127.0.0.11:7777] (../src/amf/nausf-handler.c:130)
+02/16 12:18:41.834: [sbi] WARNING: [UDM] (SCP-discover) NF has already been added [493580ee-e761-41ef-b96f-9d1d317607db] (../lib/sbi/path.c:217)
+02/16 12:18:41.834: [sbi] WARNING: [493580ee-e761-41ef-b96f-9d1d317607db] NF Instance updated [type:UDM validity:0s] (../lib/sbi/path.c:227)
+02/16 12:18:41.834: [sbi] INFO: [493580ee-e761-41ef-b96f-9d1d317607db] NF Instance setup [type:UDM validity:0s] (../lib/sbi/path.c:227)
+02/16 12:18:41.835: [sbi] WARNING: [UDM] (SCP-discover) NF has already been added [493580ee-e761-41ef-b96f-9d1d317607db] (../lib/sbi/path.c:217)
+02/16 12:18:41.835: [sbi] WARNING: [493580ee-e761-41ef-b96f-9d1d317607db] NF Instance updated [type:UDM validity:0s] (../lib/sbi/path.c:227)
+02/16 12:18:41.835: [sbi] INFO: [493580ee-e761-41ef-b96f-9d1d317607db] NF Instance setup [type:UDM validity:0s] (../lib/sbi/path.c:227)
+02/16 12:18:41.837: [amf] WARNING: NF EndPoint(addr) updated [127.0.0.13:7777] (../src/amf/nudm-handler.c:355)
+02/16 12:18:41.837: [amf] INFO: NF EndPoint(addr) setup [127.0.0.12:7777] (../src/amf/nudm-handler.c:355)
+02/16 12:18:41.839: [amf] WARNING: NF EndPoint(addr) updated [127.0.0.12:7777] (../src/amf/npcf-handler.c:143)
+02/16 12:18:41.839: [amf] INFO: NF EndPoint(addr) setup [127.0.0.13:7777] (../src/amf/npcf-handler.c:143)
+02/16 12:18:42.028: [gmm] INFO: [imsi-001010123456789] Registration complete (../src/amf/gmm-sm.c:2411)
+02/16 12:18:42.028: [amf] INFO: [imsi-001010123456789] Configuration update command (../src/amf/nas-path.c:607)
+02/16 12:18:42.028: [gmm] INFO:     UTC [2025-02-16T17:18:42] Timezone[0]/DST[0] (../src/amf/gmm-build.c:551)
+02/16 12:18:42.028: [gmm] INFO:     LOCAL [2025-02-16T12:18:42] Timezone[-18000]/DST[0] (../src/amf/gmm-build.c:556)
+02/16 12:18:44.788: [amf] INFO: UE Context Release [Action:2] (../src/amf/ngap-handler.c:1731)
+02/16 12:18:44.788: [amf] INFO:     RAN_UE_NGAP_ID[0] AMF_UE_NGAP_ID[4] (../src/amf/ngap-handler.c:1732)
+02/16 12:18:44.788: [amf] INFO:     SUCI[suci-0-001-01-0-0-0-0123456789] (../src/amf/ngap-handler.c:1736)
+02/16 12:18:44.788: [amf] INFO: [Removed] Number of gNB-UEs is now 0 (../src/amf/context.c:2705)
+```
+
+and in modem manager:
+```bash
+eric@M70q:~$ mmcli -L
+    /org/freedesktop/ModemManager1/Modem/13 [Telit] FN990A28
+eric@M70q:~$ mmcli -m 13
+  ----------------------------------
+  General  |                   path: /org/freedesktop/ModemManager1/Modem/13
+           |              device id: e2ba8a4d1fbb9ef05a702bd862431f1a04203dd3
+  ----------------------------------
+  Hardware |           manufacturer: Telit
+           |                  model: FN990A28
+           |      firmware revision: M0R.000002
+           |         carrier config: default
+           |           h/w revision: 1.00
+           |              supported: gsm-umts, lte, 5gnr
+           |                current: gsm-umts, lte, 5gnr
+           |           equipment id: 359918921163028
+  ----------------------------------
+  Status   |                   lock: sim-pin2
+           |         unlock retries: sim-pin (3), sim-puk (10), sim-pin2 (3), sim-puk2 (10)
+           |                  state: registered
+           |            power state: on
+           |            access tech: 5gnr
+           |         signal quality: 50% (recent)
+```
+
+we are "REGISTERED!"
+
+
+
 
