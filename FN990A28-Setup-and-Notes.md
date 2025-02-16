@@ -269,4 +269,36 @@ successfully connected the modem
 <img width="824" alt="image" src="https://github.com/user-attachments/assets/a8a18586-5e50-404d-95ad-73baa489a25d" />
 
 
+## IP address things:
 
+```bash
+eric@M70q:~$ mmcli -m 15
+  ----------------------------------
+  Bearer   |                  paths: /org/freedesktop/ModemManager1/Bearer/2
+
+
+eric@M70q:~$ mmcli -m 15 -b 2
+  --------------------------------------
+  General    |                     path: /org/freedesktop/ModemManager1/Bearer/2
+             |                     type: default
+  --------------------------------------
+  Status     |                connected: no
+             |    connection error name: org.freedesktop.ModemManager1.Error.MobileEquipment.Unknown
+             | connection error message: Unknown error
+             |                suspended: no
+             |              multiplexed: no
+             |               ip timeout: 20
+  --------------------------------------
+  Properties |                      apn: internet
+             |                  roaming: allowed
+             |                  ip type: ipv4v6
+  --------------------------------------
+  Statistics |               start date: 2025-02-16T17:41:42Z
+             |                 duration: 667
+             |                 bytes rx: 420
+             |                 attempts: 1
+             |           total-duration: 667
+             |           total-bytes rx: 420
+```
+
+But still can't ping.... hmmm.....
