@@ -277,28 +277,34 @@ eric@M70q:~$ mmcli -m 15
   Bearer   |                  paths: /org/freedesktop/ModemManager1/Bearer/2
 
 
-eric@M70q:~$ mmcli -m 15 -b 2
-  --------------------------------------
-  General    |                     path: /org/freedesktop/ModemManager1/Bearer/2
-             |                     type: default
-  --------------------------------------
-  Status     |                connected: no
-             |    connection error name: org.freedesktop.ModemManager1.Error.MobileEquipment.Unknown
-             | connection error message: Unknown error
-             |                suspended: no
-             |              multiplexed: no
-             |               ip timeout: 20
-  --------------------------------------
-  Properties |                      apn: internet
-             |                  roaming: allowed
-             |                  ip type: ipv4v6
-  --------------------------------------
-  Statistics |               start date: 2025-02-16T17:41:42Z
-             |                 duration: 667
-             |                 bytes rx: 420
-             |                 attempts: 1
-             |           total-duration: 667
-             |           total-bytes rx: 420
+eric@M70q:~$ sudo mmcli -m 15 -b 2
+  ------------------------------------
+  General            |           path: /org/freedesktop/ModemManager1/Bearer/2
+                     |           type: default
+  ------------------------------------
+  Status             |      connected: yes
+                     |      suspended: no
+                     |    multiplexed: no
+                     |      interface: wwan0
+                     |     ip timeout: 20
+  ------------------------------------
+  Properties         |            apn: internet
+                     |        roaming: allowed
+                     |        ip type: ipv4v6
+  ------------------------------------
+  IPv4 configuration |         method: static
+                     |        address: 10.45.0.5
+                     |         prefix: 30
+                     |        gateway: 10.45.0.6
+                     |            dns: 8.8.8.8, 8.8.4.4
+                     |            mtu: 1400
+  ------------------------------------
+  Statistics         |     start date: 2025-02-16T17:41:42Z
+                     |       duration: 570
+                     |       bytes rx: 420
+                     |       attempts: 1
+                     | total-duration: 570
+                     | total-bytes rx: 420
 ```
 
 But still can't ping.... hmmm.....
