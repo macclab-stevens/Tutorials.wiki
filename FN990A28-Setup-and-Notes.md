@@ -359,6 +359,7 @@ appears you can't log in.. but this is a meant for the Telit IoT Zone. where usi
 
 # Hardware Notes:
 
-The FN990A series uses a MH4 adapter for the RF connections, this is different than u.FL see this picture:
-<img width="1100" alt="image" src="https://github.com/user-attachments/assets/500977b4-1d81-4a96-9b7c-d621b113cee8" />
+The FN990A series uses a MHF4 adapter for the RF connections, this is different than u.FL see this picture:
+<img width="1215" alt="image" src="https://github.com/user-attachments/assets/8e97027c-ab67-4586-b5e8-a285f9b91133" />
+
 
