@@ -357,3 +357,8 @@ this seemed to do the trick
 appears you can't log in.. but this is a meant for the Telit IoT Zone. where using their app you can make android applications that run and show the outputs to the user. So for now you can't actually get into the ads part of the phone and run apps, but you might be able to run them from here. 
 
 
+# Hardware Notes:
+
+The FN990A series uses a MH4 adapter for the RF connections, this is different than u.FL see this picture:
+<img width="1100" alt="image" src="https://github.com/user-attachments/assets/500977b4-1d81-4a96-9b7c-d621b113cee8" />
+
