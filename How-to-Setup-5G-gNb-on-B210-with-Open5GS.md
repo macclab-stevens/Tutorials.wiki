@@ -334,6 +334,20 @@ tail -f /var/log/open5gs/amf.log
 ```
 
 
+# Update 2025-06-20
+on the White tower. 
+scripts are under ~/srsRAN_Projects/scripts
+Run 
+`gnb -c ~/srsRAN_Projects/scripts/00101gnb_rf_b200_tdd_n41_20Mhz.yml`
+
+you can see the amf logs under:
+`tail -f /var/log/open5GS/amf.log`
+
+to get the ip address of the UE when it registers (From the SMF) you can see:
+`tail -f /var/log/open5GS/smf.log`
+
+
+
 # RANDOM References:
 [5G Tool Calcs](https://5g-tools.com/5g-nr-throughput-calculator/)
 [GSMA_Arena](https://www.gsmarena.com/)
