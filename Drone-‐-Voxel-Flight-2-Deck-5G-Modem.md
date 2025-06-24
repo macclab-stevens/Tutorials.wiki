@@ -259,4 +259,6 @@ Select modem region:
 Waiting for ttyUSB2...
 ```
 and it gets stuck here... hmmmm
+missing a HW connection? 
+
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 
