@@ -1,0 +1,220 @@
+# Overview
+
+# Documentation 
+
+
+https://www.modalai.com/products/voxl-2-flight-deck?variant=40503626006579
+
+HW Documentation: This one seems like a good start. 
+https://beta-docs.modalai.com/voxl2-flight-deck-userguide/
+
+# Part 1 Hacking In.
+
+These are my setup steps I'll write them as I go through things. 
+
+## Power
+
+There is a 120VAC adapater to Yellow 12V. it looks like it's a drop in replacement for a battery! Looks great. I don't want to play with batteries to setup the 5G modem. Let's plug it in!
+
+.. Waiting... waiting... 
+
+oo0o0o after about 10s the system lights up! 
+<img width="900" alt="image" src="https://github.com/user-attachments/assets/573a8d03-3efd-4e79-88ea-738f522787e1" />
+green lights and Blinky blues. 
+Okay!
+
+# software
+
+it says to run `adb shell` I guess the hat runs android OS. 
+
+```bash
+eric@M70q:~$ adb devices
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+List of devices attached
+573b50ef	no permissions (user in plugdev group; are your udev rules wrong?); see [http://developer.android.com/tools/device.html]
+
+
+# and ...
+eric@M70q:~$ adb shell
+error: insufficient permissions for device: user in plugdev group; are your udev rules wrong?
+See [http://developer.android.com/tools/device.html] for more information
+```
+
+hmmmm
+
+some google-fu  https://askubuntu.com/questions/1033017/adbcommandrejectedexception-insufficient-permissions-for-device-user-in-plugde
+says to do this:
+```
+Adding a file /etc/udev/rules.d/51-android.rules
+
+SUBSYSTEM=="usb", ATTR{idVendor}=="18d1", ATTR{idProduct}=="d002", MODE="0660", 
+GROUP="plugdev", SYMLINK+="android%n"
+(lsusb → 18d1:d002)
+
+And plugging in and out did the work for me. Now, the device is in the plugdev group.
+```
+
+so lets do that:
+```
+eric@M70q:~$ lsusb 
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 001 Device 004: ID 2500:0020 Ettus Research LLC USRP B210
+Bus 001 Device 003: ID 1dd2:2443 Leo Bodnar Electronics Ltd LBE-1420 GPS Locked Clock Source
+Bus 001 Device 007: ID 05c6:901d Qualcomm, Inc. KONA-QRD _SN:5DE1F722
+Bus 001 Device 002: ID 2500:0021 Ettus Research LLC USRP B200-mini
+Bus 001 Device 005: ID 8087:0aaa Intel Corp. Bluetooth 9460/9560 Jefferson Peak (JfP)
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+```
+so our device is this Qualcomm, Inc. 
+
+`sudo vi /etc/udev/rules.d/51-android.rules`
+```
+eric@M70q:~$ cat /etc/udev/rules.d/51-android.rules 
+SUBSYSTEM=="usb", ATTR{idVendor}=="18d1", ATTR{idProduct}=="901d", MODE="0660",
+GROUP="plugdev", SYMLINK+="android%n"
+```
+and we made that `901d` due to the device id from the `lsusb`
+
+and unplug and replug in the device?
+
+```
+eric@M70q:~$ adb devices
+List of devices attached
+573b50ef	device
+
+
+# .... oh ???
+
+
+eric@M70q:~$ adb shell
+
+                                                         ▂▂▂▂▂▂▂▂▂▂▂▂▂            
+                                                    ▂▄▆▆██▛▀▀▀▀▀▀▀▀▜████▆▆▄▂      
+ ███╗   ███╗ ██████╗ ██████╗  █████╗ ██╗         ▗▆████▀▔             ▔▔▀▀▀▀▚▄    
+ ████╗ ████║██╔═══██╗██╔══██╗██╔══██╗██║       ▗▟████▀     ▗██▖    ▐█   ▝▀▆▄▄▄    
+ ██╔████╔██║██║   ██║██║  ██║███████║██║      ▟████▀      ▗█▘▝█▖   ▐█       ▜█▀█▄ 
+ ██║╚██╔╝██║██║   ██║██║  ██║██╔══██║██║      █▌ ▐█▌     ▗█▘  ▝█▖  ▐█       ▐▄ ▄█ 
+ ██║ ╚═╝ ██║╚██████╔╝██████╔╝██║  ██║███████╗  ▀████    ▗█▘    ▝█▖ ▐█     ▂▄███▀  
+ ╚═╝     ╚═╝ ╚═════╝ ╚═════╝ ╚═╝  ╚═╝╚══════╝    ▀▀██▄▄                ▂▆███▀     
+                                                     ▀▀██▄▄ ▀▀▆▄▄▄▄▆██▀▀▀▘        
+
+
+--------------------------------------------------------------------------------
+system-image: 1.7.4-M0054-14.1a-perf
+kernel:       #1 SMP PREEMPT Fri Feb 9 21:59:24 UTC 2024 4.19.125
+--------------------------------------------------------------------------------
+hw platform:  M0054
+mach.var:     1.0
+--------------------------------------------------------------------------------
+voxl-suite:   1.1.3-1
+--------------------------------------------------------------------------------
+no current network connection
+--------------------------------------------------------------------------------
+
+
+```
+
+HUZZAH!
+
+# Part 2 WE'RE IN.
+
+okay.. there wasn't a SIM card in there... lets put in a SIM card we know works.  
+
+Follow the HW instructions. Take the top hat off. the SIM card goes under. There are 4 corner screws that need to come off to get under the 5G modem and plug in the SIM card. Put the SIM card in there. 
+
+realize there no antenna connected. struggle for 10 mins trying to put an antenna on. Be VERY gentle firm. It's a use your nail sorta thing to get the MH4 style connector on. 
+
+SIM card. Check. 
+1 antenna connected.  Check. 
+
+Insert 12V plug. Fire it back on. 
+
+
+Turn on 5G.... 
+
+``` 
+voxl2:/$ voxl-configure-modem 
+Starting interactive mode
+ 
+What type of modem are you using?
+
+1) v2	      3) dtc	    5) quectel
+2) microhard  4) doodle	    6) em9191
+#? 6
+ 
+Are you attempting to connect to ModalLink? (not common)
+1) yes
+2) no
+#? 2
+ 
+Which APN is correct for your SIM card?
+
+AT&T - IoT device - APN: m2m.com.attz
+AT&T - Laptop or Tablet - APN: broadband
+AT&T - Smartphone - APN: phone
+T-Mobile - APN: fast.t-mobile.com
+Verizon - APN: vzwinternet
+Google Fi - APN: h2g2
+
+1) m2m.com.attz	      4) fast.t-mobile.com  7) Custom
+2) broadband	      5) vzwinternet
+3) phone	      6) googlefi
+#? 7
+Please enter a custom APN
+internet
+ 
+Select modem region:
+1) Americas
+2) Europe/Middle-East/Asia
+#? 1
+
+qrb5165 based device detected
+reloading systemd services
+enabling voxl-modem systemd service
+Created symlink /etc/systemd/system/multi-user.target.wants/voxl-modem.service → /etc/systemd/system/voxl-modem.service.
+starting voxl-modem systemd service
+DONE configuring voxl-modem
+```
+
+wait for 1 min.. nothing.. power cycle....
+
+nothing... 
+
+notice that there are connections on the bottom of the board. maybe the screw need to be on ignorer to seat those connections. 
+power on board while pushing down to seat the connection. 
+
+``` 
+eric@M70q:~$ adb shell
+
+                                                         ▂▂▂▂▂▂▂▂▂▂▂▂▂            
+                                                    ▂▄▆▆██▛▀▀▀▀▀▀▀▀▜████▆▆▄▂      
+ ███╗   ███╗ ██████╗ ██████╗  █████╗ ██╗         ▗▆████▀▔             ▔▔▀▀▀▀▚▄    
+ ████╗ ████║██╔═══██╗██╔══██╗██╔══██╗██║       ▗▟████▀     ▗██▖    ▐█   ▝▀▆▄▄▄    
+ ██╔████╔██║██║   ██║██║  ██║███████║██║      ▟████▀      ▗█▘▝█▖   ▐█       ▜█▀█▄ 
+ ██║╚██╔╝██║██║   ██║██║  ██║██╔══██║██║      █▌ ▐█▌     ▗█▘  ▝█▖  ▐█       ▐▄ ▄█ 
+ ██║ ╚═╝ ██║╚██████╔╝██████╔╝██║  ██║███████╗  ▀████    ▗█▘    ▝█▖ ▐█     ▂▄███▀  
+ ╚═╝     ╚═╝ ╚═════╝ ╚═════╝ ╚═╝  ╚═╝╚══════╝    ▀▀██▄▄                ▂▆███▀     
+                                                     ▀▀██▄▄ ▀▀▆▄▄▄▄▆██▀▀▀▘        
+
+
+--------------------------------------------------------------------------------
+system-image: 1.7.4-M0054-14.1a-perf
+kernel:       #1 SMP PREEMPT Fri Feb 9 21:59:24 UTC 2024 4.19.125
+--------------------------------------------------------------------------------
+hw platform:  M0054
+mach.var:     1.0
+--------------------------------------------------------------------------------
+voxl-suite:   1.1.3-1
+--------------------------------------------------------------------------------
+current IP:   wlan0: 192.168.8.1
+--------------------------------------------------------------------------------
+
+```
+oh snap. wlan0 is now up... okay. so the screws need to be on... welp.. there are no threads for the screws... 
+
+let me dig around and see if I have something.... 
+found me some pi hat stand offs... seems to be pretty okay  
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
