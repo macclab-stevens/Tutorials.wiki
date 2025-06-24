@@ -216,5 +216,47 @@ oh snap. wlan0 is now up... okay. so the screws need to be on... welp.. there ar
 let me dig around and see if I have something.... 
 found me some pi hat stand offs... seems to be pretty okay  
 
+Okay so the wlan0 is getting there... and its reading the Sierra wireless modem... 
 
+reading the side `vol-configure-modem` is what we want... and v2 is the EM9291 which is the Sierra wireless card we have...
+
+```
+voxl2:/$ voxl-configure-modem 
+Starting interactive mode
+ 
+What type of modem are you using?
+
+1) v2	      3) dtc	    5) quectel
+2) microhard  4) doodle	    6) em9191
+#? 1
+ 
+Are you attempting to connect to ModalLink? (not common)
+1) yes
+2) no
+#? 2
+ 
+Which APN is correct for your SIM card?
+
+AT&T - IoT device - APN: m2m.com.attz
+AT&T - Laptop or Tablet - APN: broadband
+AT&T - Smartphone - APN: phone
+T-Mobile - APN: fast.t-mobile.com
+Verizon - APN: vzwinternet
+Google Fi - APN: h2g2
+
+1) m2m.com.attz	      4) fast.t-mobile.com  7) Custom
+2) broadband	      5) vzwinternet
+3) phone	      6) googlefi
+#? 7
+Please enter a custom APN
+internet
+ 
+Select modem region:
+1) Americas
+2) Europe/Middle-East/Asia
+#? 2
+
+Waiting for ttyUSB2...
+```
+and it gets stuck here... hmmmm
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 
