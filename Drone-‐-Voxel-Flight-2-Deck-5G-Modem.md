@@ -261,4 +261,34 @@ Waiting for ttyUSB2...
 and it gets stuck here... hmmmm
 missing a HW connection? 
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
+# 2025-06-24
+
+was able to press things down... the voxl-modem-start didn't work. 
+more reading on their website... go nowhere... 
+more reading... 
+
+updated the SDK from 1.1.x to 1.8 and SDK from 1.3 to 1.45 so something... 
+
+
+reading this we finally get into the modem... so now have to figure out what the modem is or isn't doing. 
+https://forum.modalai.com/topic/3738/monitor-sierra-wireless-5g-signal/3?lang=en-US
+                                                                                         
+
+```
+OK
+AT!IMAGE?
+TYPE SLOT STATUS LRU FAILURES UNIQUE_ID   BUILD_ID
+FW   1    GOOD   1   0 0      ?_?         02.13.08.00_?
+FW   2    EMPTY  0   0 0                  
+FW   3    EMPTY  0   0 0                  
+Max FW images: 3
+Active FW image is at slot 1
+
+TYPE SLOT STATUS LRU FAILURES UNIQUE_ID   BUILD_ID
+PRI  FF   GOOD   0   0 0      030.047_000 02.13.08.00_GENERIC
+Max PRI images: 50
+```
+LOVE LOVE LOVE to see generic here. 
+this means we can use test networks...hopefully.... 
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
