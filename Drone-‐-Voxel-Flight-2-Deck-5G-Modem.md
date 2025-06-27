@@ -319,4 +319,58 @@ Max PRI images: 50
 LOVE LOVE LOVE to see generic here. 
 this means we can use test networks...hopefully.... 
 
+# 20250627
+
+ew... passwords:
+https://forum.sierrawireless.com/t/em9191-at-password-not-working/27219
+
+```
+voxl2:/$ echo 1199 90e3 > /sys/bus/usb-serial/drivers/option1/new_id  
+voxl2:/$ tio /dev/ttyUSB0
+[tio 16:47:20] tio v1.29
+[tio 16:47:20] Press ctrl-t q to quit
+[tio 16:47:20] Connected
+at
+OK
+aat
+OK
+at!usbcomp?
+ERROR
+at!entercnd="A710"
+OK
+at!usbcomp?
+Config Index: 1
+Config Type:  4 (MBIM V2)
+Interface bitmask: 00001009 (diag,modem,mbim) 
+
+OK
+```
+
+okay... so maybe this will fix things. 
+
+```
+AT+CIMI
+001010123456789
+```
+OH?! This is good. The sim imsi is being read!
+```
+AT+CCID
++CCID: 8949440000001380813
+```
+this might be a problem because... 
+```
+AT!IMSIM?
+!IMSIM: 
+
+configuration: GENERIC_030.047_000, Firmware: 02.13.08.00, count: 6
+  Type    Key    Rank    SubPri    Source
+  IIN   89*****    0       0        PRI 
+  IIN   89****     0       0        PRI 
+  IIN   89***      0       0        PRI 
+  IIN   89**       0       0        PRI 
+  PLMN  ***:**     0       0        PRI 
+  PLMN  ***:***    0       0        PRI 
+```
+
+
                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
