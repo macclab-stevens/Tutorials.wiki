@@ -348,6 +348,12 @@ OK
 
 okay... so maybe this will fix things. 
 
+so the Sierra wireless kinda assumes you know the "generic" at commands that apply to all sims...
+Well I DONT, so thanks. these are commands that don't start with "AT!" SO...
+
+Let's read this, at least there is documentation on the generic stuff here that we should be able to use. 
+https://sixfab.com/wp-content/uploads/2018/09/Quectel_EC25EC21_AT_Commands_Manual_V1.2.pdf
+
 ```
 AT+CIMI
 001010123456789
@@ -371,6 +377,14 @@ configuration: GENERIC_030.047_000, Firmware: 02.13.08.00, count: 6
   PLMN  ***:**     0       0        PRI 
   PLMN  ***:***    0       0        PRI 
 ```
+^^^ Prob need to fix this. Or fix the CCID.  
+
+<img width="2161" alt="image" src="https://github.com/user-attachments/assets/dbcbf318-0c6e-4f65-9724-9d3fd969e572" />
+
+okay its attaching now... but not staying "on" need to investigate more. but getting closer! this is a big step. 
+
+might be IMS?
+
 
 
                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
