@@ -3,7 +3,7 @@
 #Usefull commands:
 ```
 #Enable /dev/ttyUSB0 and /dev/ttyUSB1
-voxl2:/$ echo 1199 90e3 > /sys/bus/usb-serial/drivers/option1/new_id
+echo 1199 90e3 > /sys/bus/usb-serial/drivers/option1/new_id
 
 #Password check:
 at!usbcomp?
