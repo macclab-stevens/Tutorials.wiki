@@ -894,4 +894,14 @@ metrics:
 K = `465B5CE8 B199B49F AA5F0A2E E238A6BC`
 OPC = `E8ED289D EBA952E4 283B54E8 8E6183CA`
 imsi = `at+cimi > 001010123456789`
-                                                                                                                                                                  
+                                      
+
+#Standing UP iperf3
+
+<img width="830" alt="image" src="https://github.com/user-attachments/assets/6222c901-c886-4721-9f18-a105c2f025c7" />
+
+
+so ya... need to get the 10.45.0.5  address to the Voxl controller..... so there is that... 
+so I guess we're pinging the modem here and not the modem "controller" per say. 
+
+                                                                                                                            
