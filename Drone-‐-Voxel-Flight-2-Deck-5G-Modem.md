@@ -1,5 +1,21 @@
 # Overview
 
+#Usefull commands:
+```
+#Enable /dev/ttyUSB0 and /dev/ttyUSB1
+voxl2:/$ echo 1199 90e3 > /sys/bus/usb-serial/drivers/option1/new_id
+
+#Password check:
+at!usbcomp?
+ERROR
+at!entercnd="A710"
+OK
+at!usbcomp?
+Config Index: 1
+
+```
+
+
 # Documentation 
 
 
