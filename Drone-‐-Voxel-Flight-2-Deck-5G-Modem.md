@@ -578,5 +578,125 @@ OK
 
 ... -__-
 
+back to this:
+https://sixfab.com/wp-content/uploads/2018/09/Quectel_EC25EC21_AT_Commands_Manual_V1.2.pdf
 
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+what is `AT+CGATT`?
+
+<img width="812" alt="image" src="https://github.com/user-attachments/assets/76707045-27cf-4eb5-b866-3cb0d1fd5254" />
+
+```
+OK
+AT+CGATT=1
+OK
+AT+CGATT=0
+OK
+AT+CGATT=1
+OK
+```
+<img width="977" alt="image" src="https://github.com/user-attachments/assets/eda52ca7-f545-4f5f-be8a-22da563955c2" />
+
+
+that made it RACH again? okay... 
+something....
+
+<img width="1005" alt="image" src="https://github.com/user-attachments/assets/30e871dc-520c-4c58-afdf-5960bcce2303" />
+
+was this it the whole time?
+so how do we make the PDU session?
+
+
+wait what? 
+<img width="1024" alt="image" src="https://github.com/user-attachments/assets/82693e0c-6232-4633-8966-5cc28322245d" />
+
+... idk what I did!?
+
+???
+<img width="668" alt="image" src="https://github.com/user-attachments/assets/5f4bfcf4-b2d6-44b7-b76b-c8c1d70eaa6f" />
+
+```
+at
+OK
+AT+CGDCONT?
++CGDCONT: 1,"IPV4V6","internet","0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0",0,0,0,0,,,,,,,,,"",,,,0
++CGDCONT: 2,"IPV4V6","ims","0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0",0,0,0,0,,,,,,,,,"",,,,0
+
+OK
+AT+CGACT=1,1
++CME ERROR: unknown
+AT+CGPADDR=1
++CGPADDR: 1,"0.0.0.0","0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0"
+
+OK
+AT+CGDCONT=1,"IP","internet"
+OK
+AT+CGACT=1,1
++CME ERROR: unknown
+AT+CGREG?
++CGREG: 0,0
+
+OK
+AT+CGATT=1
+OK
+AT+CGREG?
++CGREG: 0,0
+
+OK
+AT+CGEREP?
++CGEREP: 0,0
+
+OK
+AT+CMGL=?
++CMGL: (0-4)
+
+OK
+AT+CGDATA=?
++CGDATA: ("PPP")
+
+OK
+AT+CGDCONT?
++CGDCONT: 1,"IP","internet","0.0.0.0",0,0,0,0,,,,,,,,,"",,,,0
++CGDCONT: 2,"IPV4V6","ims","0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0",0,0,0,0,,,,,,,,,"",,,,0
+
+OK
+AT+CGREG?
++CGREG: 0,0
+
+OK
+```
+???
+
+but I can't ping... 
+hmmm
+so something is happening or needed time... 
+its still attached, but there isn't an ip address 10.45.0.5 ?
+which is the SIM card. 
+
+so the packets here are the UL measurements reports I had setup.. its keeping the UE attached I think?
+<img width="820" alt="image" src="https://github.com/user-attachments/assets/68a3b98a-0eb4-4671-82d0-599c29a3762a" />
+
+at least there is a SRB (Signaling Radio Bearer) being used. 
+
+now to fix the DRB (Data Radio Bearer)
+                                                                                                                                                                                                                                                                                                    
+```
+
+OK
+AT+CGPADDR=1
++CGPADDR: 1,"0.0.0.0"
+
+OK
+AT+CGACT=1,1
+OK
+AT+CGPADDR=1
++CGPADDR: 1,"10.45.0.5"
+
+OK
+```
+<img width="1619" alt="image" src="https://github.com/user-attachments/assets/47760f76-ce05-423b-b211-938c274361dc" />
+
+AND BOOM WE GOT A PING!!?!?!?!
+
+
+HUZZAHHHH!
+                                                                                                                                                                  
