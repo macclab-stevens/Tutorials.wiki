@@ -402,5 +402,153 @@ okay its attaching now... but not staying "on" need to investigate more. but get
 might be IMS?
 
 
+#2025-07-05
+
+lets look at the pcaps of the NGAP. ...
+<img width="1448" alt="image" src="https://github.com/user-attachments/assets/63fbaa35-4348-403d-91e6-315add373d24" />
+
+green is UL and red is DL. so the UEConectectRelease Request is on the UL. Therefore it is coming from the UE... the UE is unhappy about something and not trying to stay connected.... 
+
+When this happens its looking for a service some way or another... 
+sometimes this is IMS.. or the APN... or something similar. 
+
+Its prob the APN... but might be IMS... IMS is usually something AFTER the initial APN is applied. 
+
+for IMS... 
+<img width="573" alt="image" src="https://github.com/user-attachments/assets/d1eb1bff-543c-4a89-9a26-2be2dfe05e8d" />
+
+for APN
+<img width="913" alt="image" src="https://github.com/user-attachments/assets/fc10949c-4392-4a06-a9b5-5d8a3e012d6f" />
+```
+OK
+AT!GPSLBSAPN?
+ERROR
+at!entercnd="A710"
+OK
+AT!GPSLBSAPN?
+Empty
+
+OK
+```
+oh... empty APN... tisk tisk tisk... rookie over here... 
+
+```AT!GPSLBSAPN=?
+!GPSLBSAPN: <operation>[,<ratmask>[,<IP Type>,<APN>]]
+<operation>: 1 - Add, all parameters must be present
+             2 - Delete, only <rat> is required
+             3 - Delete All, no other parameters required
+<ratmask>: 0x01 - CDMA
+           0x02 - HDR
+           0x04 - GSM
+           0x08 - WCDMA
+           0x10 - LTE
+<IP Type>: IPV4, IPV6, IPV4V6
+<APN>: Quoted APN String
+
+OK
+AT!GPSLBSAPN=1,0x10,IPV4,internet
+ERROR
+at!entercnd="A710"
+OK
+AT!GPSLBSAPN=1,0x10,IPV4,internet
+ERROR
+AT!GPSLBSAPN=1,0x10,"IPV4","internet"
+OK
+AT!GPSLBSAPN?
+ 0x10,   IPV4, "internet" 
+
+OK
+AT!GPSLBSAPN=?
+!GPSLBSAPN: <operation>[,<ratmask>[,<IP Type>,<APN>]]
+<operation>: 1 - Add, all parameters must be present
+             2 - Delete, only <rat> is required
+             3 - Delete All, no other parameters required
+<ratmask>: 0x01 - CDMA
+           0x02 - HDR
+           0x04 - GSM
+           0x08 - WCDMA
+           0x10 - LTE
+<IP Type>: IPV4, IPV6, IPV4V6
+<APN>: Quoted APN String
+
+OK
+AT!GPSLBSAPN=1,0x10,IPV4,internet
+ERROR
+at!entercnd="A710"
+OK
+AT!GPSLBSAPN=1,0x10,IPV4,internet
+ERROR
+AT!GPSLBSAPN=1,0x10,"IPV4","internet"
+OK
+AT!GPSLBSAPN?
+ 0x10,   IPV4, "internet" 
+
+OKAT!GPSLBSAPN=?
+!GPSLBSAPN: <operation>[,<ratmask>[,<IP Type>,<APN>]]
+<operation>: 1 - Add, all parameters must be present
+             2 - Delete, only <rat> is required
+             3 - Delete All, no other parameters required
+<ratmask>: 0x01 - CDMA
+           0x02 - HDR
+           0x04 - GSM
+           0x08 - WCDMA
+           0x10 - LTE
+<IP Type>: IPV4, IPV6, IPV4V6
+<APN>: Quoted APN String
+
+OK
+AT!GPSLBSAPN=1,0x10,IPV4,internet
+ERROR
+at!entercnd="A710"
+OK
+AT!GPSLBSAPN=1,0x10,"IPV4","internet"
+OK
+AT!GPSLBSAPN?
+ 0x10,   IPV4, "internet" 
+
+OK
+```
+hmmm promising...hopefully 0x10 LTE is the same for NR. 
+<img width="980" alt="image" src="https://github.com/user-attachments/assets/9842d50a-9cf7-4ff3-8cc4-8e5138cdbb5e" />
+
+BAH!
+<img width="880" alt="image" src="https://github.com/user-attachments/assets/f22c6628-6ea7-4a4a-9448-f763940e0dcd" />
+
+GAH! `APN=srsRAN`?! ugh.. 
+
+<img width="251" alt="image" src="https://github.com/user-attachments/assets/e92567d9-31df-4586-a7a3-e625513d5036" />
+
+`APN=internet` ??
+
+check if it was the IPV4 vs IPV4V6 that in the open5gs webgui
+AT!GPSLBSAPN=3
+OK
+AT!GPSLBSAPN=?
+!GPSLBSAPN: <operation>[,<ratmask>[,<IP Type>,<APN>]]
+<operation>: 1 - Add, all parameters must be present
+             2 - Delete, only <rat> is required
+             3 - Delete All, no other parameters required
+<ratmask>: 0x01 - CDMA
+           0x02 - HDR
+           0x04 - GSM
+           0x08 - WCDMA
+           0x10 - LTE
+<IP Type>: IPV4, IPV6, IPV4V6
+<APN>: Quoted APN String
+
+OK
+AT!GPSLBSAPN=1,0x10,"IPV4V6","internet"
+OK
+AT!GPSLBSAPN?
+ 0x10, IPV4V6, "internet" 
+
+OK
+`=3` deletes all the APNs..
+
+<img width="879" alt="image" src="https://github.com/user-attachments/assets/0643ef0b-7c11-4276-913d-81cb5b510918" />
+
+![image](https://github.com/user-attachments/assets/94c28eac-52c2-4a40-99fe-d7c5855d028a)
+
+
 
                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
