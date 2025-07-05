@@ -15,6 +15,7 @@ Config Index: 1
 
 ```
 
+`AT+CGACT=1,1`
 
 # Documentation 
 
