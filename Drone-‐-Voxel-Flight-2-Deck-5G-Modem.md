@@ -521,6 +521,7 @@ GAH! `APN=srsRAN`?! ugh..
 `APN=internet` ??
 
 check if it was the IPV4 vs IPV4V6 that in the open5gs webgui
+```
 AT!GPSLBSAPN=3
 OK
 AT!GPSLBSAPN=?
@@ -543,12 +544,39 @@ AT!GPSLBSAPN?
  0x10, IPV4V6, "internet" 
 
 OK
+```
+
 `=3` deletes all the APNs..
 
 <img width="879" alt="image" src="https://github.com/user-attachments/assets/0643ef0b-7c11-4276-913d-81cb5b510918" />
 
 ![image](https://github.com/user-attachments/assets/94c28eac-52c2-4a40-99fe-d7c5855d028a)
 
+... 
+<img width="619" alt="image" src="https://github.com/user-attachments/assets/025e4171-1552-42c1-a18f-4115d639d897" />
+??
+```
+at+cgdcont?
++CGDCONT: 1,"IPV4V6","","0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0",0,0,0,0,,,,,,,,,"",,,,0
++CGDCONT: 2,"IPV4V6","ims","0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0",0,0,0,0,,,,,,,,,"",,,,0
+
+OK
+```
+so... the APN isn't set? ya that GPS thing is weird... 
+
+so more "generic" apn commands. 
+```
+AT+CGDCONT=1,"IPV4V6","internet"
+OK
+at+cgdcont?
++CGDCONT: 1,"IPV4V6","internet","0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0",0,0,0,0,,,,,,,,,"",,,,0
++CGDCONT: 2,"IPV4V6","ims","0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0",0,0,0,0,,,,,,,,,"",,,,0
+
+OK
+```
+<img width="857" alt="image" src="https://github.com/user-attachments/assets/c474068c-5870-4dad-88b0-5899ce293018" />
+
+... -__-
 
 
                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
