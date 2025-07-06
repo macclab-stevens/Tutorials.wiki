@@ -904,4 +904,66 @@ imsi = `at+cimi > 001010123456789`
 so ya... need to get the 10.45.0.5  address to the Voxl controller..... so there is that... 
 so I guess we're pinging the modem here and not the modem "controller" per say. 
 
-                                                                                                                            
+# 2025-07-06
+Okay still need to figure out how to pass the ip address `10.45.0.5` from the modem to the hardware device such that we can get iperf3 to start working... 
+
+some fun at commands I wanted to try: 
+```
+at+CGPADDR 
++CGPADDR: 1,"10.45.0.5"
++CGPADDR: 2,"0.0.0.0","0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0"
+
+OK
+at!NRINFO?
+!NRINFO: 
+Connectivity Mode: SA
+
+NR5G Cell ID:    19B0 (6576)
+NR5G band:       n78       		NR5G Carrier ID: 0
+NR5G dl bw:      20 MHz    		NR5G ul bw:      20 MHz    
+NR5G Tx Power:   19.0        		NR5G Tx chan:    627340
+NR5G Rx chan:    627340
+NR5G dl MIMO:    4         		NR5G ul MIMO:    1
+NR5G(sub6) Rx0 RSSI (dBm):   -81.6	NR5G(sub6) Rx1 RSSI (dBm):   -93.4
+NR5G(sub6) Rx2 RSSI (dBm):   -95.8	NR5G(sub6) Rx3 RSSI (dBm):   -94.1
+
+NR5G RSRP (dBm): -110			NR5G RSRQ (dB):  -11
+NR5G SINR (dB):  12.0
+
+
+OK
+```      
+
+hmmm
+so reading the `voxl-modem-start` it is using some QMI library:
+reading this:
+https://techship.com/support/faq/how-to-step-by-step-set-up-a-data-connection-over-qmi-interface-using-qmicli-and-in-kernel-driver-qmi-wwan-in-linux/
+
+```
+voxl2:/$ lsusb
+Bus 002 Device 003: ID 1199:90e3 Sierra Wireless, Inc.  <<<<<<<< our Modem #Bus 2 dev 3
+Bus 002 Device 002: ID 0424:5744 Standard Microsystems Corp. 
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 001 Device 004: ID 0424:2740 Standard Microsystems Corp. 
+Bus 001 Device 003: ID 0bda:0811 Realtek Semiconductor Corp. 
+Bus 001 Device 002: ID 0424:2744 Standard Microsystems Corp. 
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+voxl2:/$ lsusb -t
+/:  Bus 02.Port 1: Dev 1, Class=root_hub, Driver=xhci-hcd/1p, 10000M
+    |__ Port 1: Dev 2, If 0, Class=Hub, Driver=hub/4p, 5000M
+        |__ Port 1: Dev 3, If 0, Class=Communications, Driver=cdc_mbim, 5000M <<<our modem Bus 2 dev 3 is cdc_mbim??? not qmi like it should be 
+        |__ Port 1: Dev 3, If 1, Class=CDC Data, Driver=cdc_mbim, 5000M
+        |__ Port 1: Dev 3, If 3, Class=Vendor Specific Class, Driver=option, 5000M
+        |__ Port 1: Dev 3, If 4, Class=Vendor Specific Class, Driver=option, 5000M
+/:  Bus 01.Port 1: Dev 1, Class=root_hub, Driver=xhci-hcd/1p, 480M
+    |__ Port 1: Dev 2, If 0, Class=Hub, Driver=hub/5p, 480M
+        |__ Port 4: Dev 3, If 0, Class=Vendor Specific Class, Driver=rtl88XXau, 480M
+        |__ Port 5: Dev 4, If 0, Class=Vendor Specific Class, Driver=, 480M
+voxl2:/$ 
+
+```     
+
+maybe this is what we want to try ?
+https://techship.com/support/faq/how-to-set-up-a-simple-data-connection-over-the-mbim-interface-using-libmbim-and-driver-cdc-mbim-in-linux/
+
+                                                                                                           
