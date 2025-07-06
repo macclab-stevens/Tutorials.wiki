@@ -902,7 +902,7 @@ OPC = `E8ED289D EBA952E4 283B54E8 8E6183CA`
 imsi = `at+cimi > 001010123456789`
                                       
 
-#Standing UP iperf3
+# Standing UP iperf3
 
 <img width="830" alt="image" src="https://github.com/user-attachments/assets/6222c901-c886-4721-9f18-a105c2f025c7" />
 
@@ -911,6 +911,7 @@ so ya... need to get the 10.45.0.5  address to the Voxl controller..... so there
 so I guess we're pinging the modem here and not the modem "controller" per say. 
 
 # 2025-07-06
+
 Okay still need to figure out how to pass the ip address `10.45.0.5` from the modem to the hardware device such that we can get iperf3 to start working... 
 
 some fun at commands I wanted to try: 
@@ -1144,6 +1145,38 @@ at!band=5
 OK
 
 
+```
+
+<img width="1248" alt="image" src="https://github.com/user-attachments/assets/91f3275f-cb03-4a8b-a3bb-a64fae5bd570" />
+
+BOOM!
+DATA w/ Iperf3
+
+afterwards we get the modem to be happy just run
+`voxl-modem-start`
+
+```
+voxl2:/$ voxl-modem-start 
+
+qrb5165 based hardware detected...
+wwan0 is up!
+Sierra detected!
+
+Starting qmi network...
+[/dev/cdc-wdm0] Network started
+	Packet data handle: '3799687072'
+[/dev/cdc-wdm0] Client ID not released:
+	Service: 'wds'
+	    CID: '44'
+Command executed successfully.
+\Starting udhcpc...
+udhcpc: started, v1.27.2
+No resolv.conf for interface wwan0.udhcpc
+udhcpc: sending discover
+udhcpc: sending select for 10.45.0.5
+udhcpc: lease of 10.45.0.5 obtained, lease time 7200
+Too few arguments.
+Too few arguments.
 ```
 
                                                                                                            
