@@ -1300,4 +1300,89 @@ power cycle a few times and verify the test works?!
 14. iperf3 still going?
 15. go fly around. 
 
-                                                                                                        
+steps 5,6, and 8 as script ./modemStartup.sh
+```bash
+#!/bin/bash
+
+# Define the command to check modem status
+MODEM_CHECK_COMMAND="mmcli -m 0"
+
+# Define the error message we're looking for
+ERROR_MESSAGE="error: couldn't find modem at '/org/freedesktop/ModemManager1/Modem/0'"
+
+# Define the commands to run after modem is found
+CONNECT_COMMAND="mmcli -m 0 --simple-connect='apn=internet,ip-type=ipv4'"
+ADD_ROUTE_COMMAND="ip route add default dev wwan0 metric 200"
+
+# Ping target and duration
+PING_TARGET="10.45.0.1"
+PING_DURATION_SECONDS=100 # Total duration to keep trying pings
+
+echo "Waiting for modem to be detected..."
+
+# Loop until the modem is found
+while true; do
+    MODEM_OUTPUT=$(eval "$MODEM_CHECK_COMMAND" 2>&1) # Redirect stderr to stdout
+    if echo "$MODEM_OUTPUT" | grep -q "$ERROR_MESSAGE"; then
+        echo "Modem not found. Waiting 2 second and trying again..."
+        sleep 2
+    else
+        echo "Modem detected!"
+        echo "$MODEM_OUTPUT"
+        break # Exit the loop once modem is detected
+    fi
+done
+
+echo "Attempting to connect to the modem and set up routing..."
+
+# Run the connection command
+echo "Running: $CONNECT_COMMAND"
+eval "$CONNECT_COMMAND"
+if [ $? -eq 0 ]; then
+    echo "Modem connection command executed successfully."
+    sleep 2
+else
+    echo "Error: Modem connection command failed."
+    exit 1
+fi
+
+# Run the add route command
+echo "Running: $ADD_ROUTE_COMMAND"
+eval "$ADD_ROUTE_COMMAND"
+if [ $? -eq 0 ]; then
+    echo "Route added successfully."
+    sleep 2
+else
+    echo "Error: Failed to add route."
+    # Depending on your needs, you might want to exit here or continue
+    # if the routing error is not critical for your application.
+    exit 1
+fi
+
+# Verify with a ping, trying for PING_DURATION_SECONDS
+echo "Verifying connectivity with ping to $PING_TARGET for up to ${PING_DURATION_SECONDS} seconds..."
+
+PING_SUCCESS=false
+END_TIME=$(( SECONDS + PING_DURATION_SECONDS ))
+
+while [ $SECONDS -lt $END_TIME ]; do
+    echo "Attempting ping to $PING_TARGET..."
+    # Ping with a single packet (-c 1) and a timeout (-W 1)
+    ping -c 1 -W 1 "$PING_TARGET" > /dev/null 2>&1
+    if [ $? -eq 0 ]; then
+        echo "Ping successful! Connectivity confirmed."
+        PING_SUCCESS=true
+        break # Exit the ping loop
+    else
+        echo "Ping failed. Retrying in 1 second..."
+        sleep 1
+    fi
+done
+
+if [ "$PING_SUCCESS" = true ]; then
+    echo "Script completed successfully."
+else
+    echo "Error: Ping to $PING_TARGET failed after ${PING_DURATION_SECONDS} seconds. Check network configuration."
+    exit 1
+fi
+```                                                                                                        
