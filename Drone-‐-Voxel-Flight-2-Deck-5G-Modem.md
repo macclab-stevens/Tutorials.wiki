@@ -1179,4 +1179,125 @@ Too few arguments.
 Too few arguments.
 ```
 
-                                                                                                           
+```
+AT!GSTATUS?
+!GSTATUS: 
+Current Time:  2146		Temperature: 40
+Thermal Mitigation Level: 0
+
+Reset Counter: 1		Mode:        ONLINE         
+System mode:   NR5G       	PS state:    Attached     
+MM5G state:    Registered       Normal Service
+RRC state:     RRC Connected   
+IMS reg state: NOT REGISTERED  	IMS mode:    Test         
+IMS Srv State: UNKNOWN SMS,UNKNOWN VoIP
+
+NR5G TAC:        000001        		NR5G Cell ID:    19B0 (6576)
+NR5G band:       n78       		NR5G Carrier ID: 0
+NR5G dl bw:      20 MHz    		NR5G ul bw:      20 MHz    
+NR5G Tx Power:   8.0        		NR5G Tx chan:    627340
+NR5G Rx chan:    627340
+NR5G dl MIMO:    4         		NR5G ul MIMO:    1
+NR5G(sub6) Rx0 RSSI (dBm):   -82.1	NR5G(sub6) Rx1 RSSI (dBm):   -92.6
+NR5G(sub6) Rx2 RSSI (dBm):   -95.4	NR5G(sub6) Rx3 RSSI (dBm):   -93.9
+
+NR5G RSRP (dBm): -111			NR5G RSRQ (dB):  -11
+NR5G SINR (dB):  12.0
+
+
+OK
+```
+
+
+HUZZAH IPERF AGAIN!!
+<img width="878" alt="image" src="https://github.com/user-attachments/assets/3664c9a4-23dd-4751-9775-f941a1d8e76a" />
+
+<img width="613" alt="image" src="https://github.com/user-attachments/assets/395ab7ea-2cd4-494b-ada6-2da75e19c9f1" />
+:) 
+so how did I do it?
+... modem manager actually.. I let it do the things instead... of my own AT commands. 
+
+` systemctl enable NetworkManager` so it runs on boot
+
+```
+voxl2:/$ mmcli -m 0 --simple-connect='apn=internet,ip-type=ipv4'
+successfully connected the modem
+```
+give it 30s or a min or so...
+
+ping our gateway... `10.45.0.1`
+
+```
+voxl2:/$ ip a
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: bond0: <NO-CARRIER,BROADCAST,MULTICAST,MASTER,UP> mtu 1500 qdisc noqueue state DOWN group default qlen 1000
+    link/ether b6:58:ca:0f:b0:12 brd ff:ff:ff:ff:ff:ff
+3: dummy0: <BROADCAST,NOARP,UP,LOWER_UP> mtu 1500 qdisc noqueue state UNKNOWN group default qlen 1000
+    link/ether de:9e:7a:d5:92:22 brd ff:ff:ff:ff:ff:ff
+    inet6 fe80::9199:28b2:eaa7:d587/64 scope link 
+       valid_lft forever preferred_lft forever
+4: ip_vti0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default qlen 1000
+    link/ipip 0.0.0.0 brd 0.0.0.0
+5: ip6_vti0@NONE: <NOARP> mtu 1364 qdisc noop state DOWN group default qlen 1000
+    link/tunnel6 :: brd ::
+6: sit0@NONE: <NOARP> mtu 1480 qdisc noop state DOWN group default qlen 1000
+    link/sit 0.0.0.0 brd 0.0.0.0
+7: ip6tnl0@NONE: <NOARP> mtu 1452 qdisc noop state DOWN group default qlen 1000
+    link/tunnel6 :: brd ::
+8: wlan0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 2312 qdisc mq state DOWN group default qlen 1000
+    link/ether 00:c0:ca:b5:ab:8c brd ff:ff:ff:ff:ff:ff
+9: wwan0: <BROADCAST,MULTICAST,NOARP,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UNKNOWN group default qlen 1000
+    link/ether 62:c2:d2:e3:f2:04 brd ff:ff:ff:ff:ff:ff
+    inet 10.45.0.5/30 brd 10.45.0.7 scope global wwan0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::79b3:a773:b94:a224/64 scope link 
+       valid_lft forever preferred_lft forever
+voxl2:/$ ping 10.45.0.1
+PING 10.45.0.1 (10.45.0.1): 56 data bytes
+64 bytes from 10.45.0.1: icmp_seq=0 ttl=64 time=14.241 ms
+64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=53.881 ms
+64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=12.307 ms
+64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=10.909 ms
+64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=10.644 ms
+64 bytes from 10.45.0.1: icmp_seq=5 ttl=64 time=29.774 ms
+64 bytes from 10.45.0.1: icmp_seq=6 ttl=64 time=29.462 ms
+64 bytes from 10.45.0.1: icmp_seq=7 ttl=64 time=28.050 ms
+64 bytes from 10.45.0.1: icmp_seq=8 ttl=64 time=26.741 ms
+64 bytes from 10.45.0.1: icmp_seq=9 ttl=64 time=25.746 ms
+```
+
+```
+iperf3 -s
+```
+
+and on the gNB
+
+```
+ iperf3 -p 5201 -c 10.45.0.5 -b 50M -t 0
+```
+
+
+power cycle a few times and verify the test works?!
+
+1. Cell Up
+2. Power up the drone
+3. attach USB-C
+4. `ADB Shell`
+5. `mmcli -m 0` << to verify the modem is seen. Also takes about 30s for it to kick in. 
+6. `mmcli -m 0 --simple-connect='apn=internet,ip-type=ipv4'`
+8. `ip route add default dev wwan0 metric 200`
+8. `watch ping 10.45.0.1`
+9. `route` ??
+10. NA << we setup iperf3 to run as a service on boot all the time. `iperf3 -s` 
+11. `exit`
+12. `iperf3 -p 5201 -c 10.45.0.5 -b 50M -t 0`
+13. unplug usb-c
+14. iperf3 still going?
+15. go fly around. 
+
+                                                                                                        
