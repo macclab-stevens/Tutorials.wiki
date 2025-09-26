@@ -23,6 +23,11 @@ Select Said Band:
 AT!BAND=5
 OK
 
+
+
+ki: 465b5ce8b199b49faa5f0a2ee238a6bc
+opc: e8ed289deba952e4283b54e88e6183ca
+imsi: 001010123456789
 ```
 
 `AT+CGACT=1,1`
