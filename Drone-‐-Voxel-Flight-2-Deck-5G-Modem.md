@@ -5,6 +5,10 @@
 #Enable /dev/ttyUSB0 and /dev/ttyUSB1
 echo 1199 90e3 > /sys/bus/usb-serial/drivers/option1/new_id
 
+tio /dev/ttyUSB0
+at
+ate1
+
 #Password check:
 at!usbcomp?
 ERROR
